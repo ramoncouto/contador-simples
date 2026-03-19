@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador Simples</title>
+    <style>
+        div {
+            font: normal 60pt Arial;
+            width: 150px;
+            text-align: center;
+            border: 2px solid black;
+        }
+
+        input {
+            font: normal 18pt Arial;
+            margin-top: 5px;
+            width: 35px;
+        }
+
+        input#menos {
+            margin-left: 3px;
+        }
+
+        input#zerar {
+            width: 70px;
+            margin-left: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div id="numero">0</div>
+    <input id="mais" type="button" value="+">
+    <input id="zerar" type="button" value="Zerar">
+    <input id="menos" type="button" value="-">
+
+    <script>
+        var contador = 0
+        var numero = document.querySelector('div#numero')
+        var mais = document.querySelector('input#mais')
+        var menos = document.querySelector('input#menos')
+        var zero = document.querySelector('input#zerar')
+
+        mais.addEventListener('click', somar)
+        menos.addEventListener('click', subtrair)
+        zero.addEventListener('click', zerar)
+
+        function somar() {
+            contador++
+            numero.innerText = contador
+        }
+
+        function subtrair() {
+            contador--
+            numero.innerText = contador
+        }
+
+        function zerar() {
+            contador = 0
+            numero.innerText = contador
+        }
+    </script>
+    
+</body>
+</html>
